@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vantira — Smart Auto Insurance Bundles</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="showPage('home')">Vantira</div>
+  <div class="nav-links">
+    <a onclick="showPage('home'); scrollToFeatures();">How it works</a>
+    <a onclick="showPage('home'); scrollToBundles();">Bundle tiers</a>
+    <a onclick="showPage('quiz')">Get a quote</a>
+  </div>
+  <div class="nav-right">
+    <div id="nav-auth-area">
+      <!-- Filled by JS -->
+    </div>
+    <button class="nav-cta" onclick="showPage('quiz')">Find my bundle &rarr;</button>
+  </div>
+</nav>
+
+<!-- ======================== HOME PAGE ======================== -->
+<div id="page-home" class="page active">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="eyebrow-dot"></div>
+        ML-Powered Coverage Matching
+      </div>
+      <h1>Auto insurance that actually <em>fits</em> you.</h1>
+      <p class="hero-sub">Vantira uses a trained machine learning model to analyze your profile and recommend the exact coverage bundle you need — no agents, no guesswork.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('quiz')">
+          Get my bundle
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="btn-ghost" onclick="scrollToBundles()">Explore bundles</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">97%</div>
+          <div class="stat-label">Match accuracy</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4 min</div>
+          <div class="stat-label">To get your quote</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">10</div>
+          <div class="stat-label">Bundle tiers</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="floating-card card1">
+        <div class="fc-label">Model confidence</div>
+        <div class="fc-value">94%</div>
+      </div>
+      <div class="bundle-preview">
+        <div class="preview-label">Your recommended bundle</div>
+        <div class="preview-bundle-name">Comprehensive Standard</div>
+        <div class="preview-match">
+          <span class="preview-match-icon">&#9670;</span> Bundle Tier 2 &mdash; Best match
+        </div>
+        <div class="preview-bars">
+          <div class="pbar-row">
+            <div class="pbar-label">Collision</div>
+            <div class="pbar-track"><div class="pbar-fill" style="width:90%"></div></div>
+          </div>
+          <div class="pbar-row">
+            <div class="pbar-label">Liability</div>
+            <div class="pbar-track"><div class="pbar-fill" style="width:100%"></div></div>
+          </div>
+          <div class="pbar-row">
+            <div class="pbar-label">Uninsured</div>
+            <div class="pbar-track"><div class="pbar-fill" style="width:75%"></div></div>
+          </div>
+          <div class="pbar-row">
+            <div class="pbar-label">Roadside</div>
+            <div class="pbar-track"><div class="pbar-fill" style="width:60%"></div></div>
+          </div>
+        </div>
+        <div class="preview-features">
+          <span class="pfeat">Full collision</span>
+          <span class="pfeat">Glass coverage</span>
+          <span class="pfeat">Rental car</span>
+          <span class="pfeat">GAP add-on</span>
+        </div>
+      </div>
+      <div class="floating-card card2">
+        <div class="fc-label">Annual savings vs. full</div>
+        <div class="fc-value">$840</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section fade-in" id="features-section">
+    <div class="section-tag">Why Vantira</div>
+    <h2 class="section-title">Built on real prediction, not sales tactics.</h2>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>ML-powered matching</h3>
+        <p>Our CatBoost + LightGBM ensemble model was trained on thousands of real policies to predict exactly which bundle fits your risk profile.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        </div>
+        <h3>Profile-aware recommendations</h3>
+        <p>Income, dependents, claims history, driving record — every signal feeds the model to surface your optimal coverage tier.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <h3>Instant, no-agent flow</h3>
+        <p>No waiting on callbacks. Answer 4 quick sections and get your personalized bundle recommendation in under 4 minutes.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h3>Risk-adjusted pricing</h3>
+        <p>High-risk, clean-record, and everything in between — the model adjusts recommendations to balance coverage with cost efficiency.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <h3>Confidence scoring</h3>
+        <p>Every recommendation comes with a model confidence score, so you know exactly how well the bundle matches your profile.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <h3>Multi-vehicle ready</h3>
+        <p>Insuring a fleet or just your daily driver? The platform scales coverage bundles based on the number of vehicles on your policy.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section fade-in" id="how-section">
+    <div class="how-inner">
+      <div class="section-tag">Process</div>
+      <h2 class="section-title">From profile to bundle in 4 steps.</h2>
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="step-num">01</div>
+          <h3>Tell us about yourself</h3>
+          <p>Income, employment, dependents, and where you live — the model uses these to set your baseline risk profile.</p>
+        </div>
+        <div class="how-step">
+          <div class="step-num">02</div>
+          <h3>Describe your vehicles</h3>
+          <p>Number of vehicles, preferred deductible tier, riders, and payment schedule refine the prediction.</p>
+        </div>
+        <div class="how-step">
+          <div class="step-num">03</div>
+          <h3>Share your claims history</h3>
+          <p>Previous claims, clean years, and policy history are the model's strongest signals — be accurate for the best match.</p>
+        </div>
+        <div class="how-step">
+          <div class="step-num">04</div>
+          <h3>Get your bundle</h3>
+          <p>The model instantly returns your top bundle recommendation with confidence score, plus two smart alternatives.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUNDLES -->
+  <section class="bundles-overview fade-in" id="bundles-section">
+    <div class="section-tag">Coverage tiers</div>
+    <h2 class="section-title">Ten bundles, one perfect match.</h2>
+    <div class="bundles-table">
+      <div class="btable-row header">
+        <span>Tier</span>
+        <span>What's included</span>
+        <span>Best for</span>
+      </div>
+      <div class="btable-row">
+        <div class="bundle-tier"><div class="tier-dot" style="background:#555"></div><div class="tier-name" style="color:#aaa">Bundle 0</div></div>
+        <div class="tier-desc">Basic liability only. State minimum coverage.</div>
+        <span class="tier-badge" style="background:rgba(100,100,100,0.1);color:#888;border:1px solid #333">Low income / student</span>
+      </div>
+      <div class="btable-row">
+        <div class="bundle-tier"><div class="tier-dot" style="background:#5DCAA5"></div><div class="tier-name" style="color:#5DCAA5">Bundle 1</div></div>
+        <div class="tier-desc">Liability + basic collision. Low premium, solid protection.</div>
+        <span class="tier-badge" style="background:rgba(93,202,165,0.08);color:#5DCAA5;border:1px solid rgba(93,202,165,0.2)">Clean record, 1 vehicle</span>
+      </div>
+      <div class="btable-row">
+        <div class="bundle-tier"><div class="tier-dot" style="background:#c8f542"></div><div class="tier-name" style="color:#c8f542">Bundle 2</div></div>
+        <div class="tier-desc">Comprehensive + collision + uninsured motorist protection.</div>
+        <span class="tier-badge" style="background:rgba(200,245,66,0.08);color:#c8f542;border:1px solid rgba(200,245,66,0.2)">Family drivers</span>
+      </div>
+      <div class="btable-row">
+        <div class="bundle-tier"><div class="tier-dot" style="background:#f5a623"></div><div class="tier-name" style="color:#f5a623">Bundle 3</div></div>
+        <div class="tier-desc">Full coverage + GAP + roadside + rental car reimbursement.</div>
+        <span class="tier-badge" style="background:rgba(245,166,35,0.08);color:#f5a623;border:1px solid rgba(245,166,35,0.2)">Multi-vehicle households</span>
+      </div>
+      <div class="btable-row">
+        <div class="bundle-tier"><div class="tier-dot" style="background:#e05f5f"></div><div class="tier-name" style="color:#e05f5f">Bundle 4</div></div>
+        <div class="tier-desc">Elite coverage — zero deductible, custom riders, maximum protection.</div>
+        <span class="tier-badge" style="background:rgba(224,95,95,0.08);color:#e05f5f;border:1px solid rgba(224,95,95,0.2)">High income / high risk</span>
+      </div>
+      <div class="btable-row">
+        <div class="bundle-tier"><div class="tier-dot" style="background:#8b8bf5"></div><div class="tier-name" style="color:#8b8bf5">Bundle 5–9</div></div>
+        <div class="tier-desc">Premium &amp; specialty tiers: enhanced liability, commercial fleet, high-value asset, and enterprise-custom bundles.</div>
+        <span class="tier-badge" style="background:rgba(139,139,245,0.08);color:#8b8bf5;border:1px solid rgba(139,139,245,0.2)">Commercial / specialty</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section fade-in">
+    <div class="cta-inner">
+      <h2>Ready to find your perfect bundle?</h2>
+      <p>It takes under 4 minutes. No agent call-backs.</p>
+      <button class="btn-primary" onclick="showPage('quiz')" style="font-size:1.05rem;padding:1rem 2.5rem;">
+        Start my assessment &rarr;
+      </button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-left">&copy; 2025 Vantira. Powered by ML.</div>
+    <div class="footer-right">Built with <a href="#">CatBoost + LightGBM ensemble</a></div>
+  </footer>
+</div>
+
+
+<!-- ======================== QUIZ PAGE ======================== -->
+<div id="page-quiz" class="page">
+  <div class="quiz-wrap">
+    <div class="quiz-progress">
+      <div class="qp-seg active" id="qps0"></div>
+      <div class="qp-seg" id="qps1"></div>
+      <div class="qp-seg" id="qps2"></div>
+      <div class="qp-seg" id="qps3"></div>
+    </div>
+
+    <!-- Step 0 -->
+    <div class="quiz-step active" id="qs0">
+      <div class="quiz-header">
+        <div class="quiz-step-label">Step 1 of 4 &middot; Personal profile</div>
+        <h2>Tell us about yourself</h2>
+        <p>Your income, employment and family size shape your baseline coverage needs.</p>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Estimated Annual Income ($)</label>
+          <input type="number" id="q-income" value="55000" min="0" max="1000000">
+        </div>
+        <div class="form-field">
+          <label>Employment status</label>
+          <select id="q-employment">
+            <option value="Employed">Employed (full-time)</option>
+            <option value="Self_Employed">Self-employed</option>
+            <option value="Contractor">Contractor / freelance</option>
+            <option value="Unemployed">Unemployed</option>
+            <option value="Retired">Retired</option>
+            <option value="Student">Student</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid three">
+        <div class="form-field">
+          <label>Adult dependents</label>
+          <input type="number" id="q-adult" value="0" min="0" max="10">
+        </div>
+        <div class="form-field">
+          <label>Child dependents</label>
+          <input type="number" id="q-child" value="0" min="0" max="10">
+        </div>
+        <div class="form-field">
+          <label>Infant dependents</label>
+          <input type="number" id="q-infant" value="0" min="0" max="10">
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Region</label>
+          <select id="q-region">
+            <option value="Northeast">Northeast</option>
+            <option value="Southeast">Southeast</option>
+            <option value="Midwest" selected>Midwest</option>
+            <option value="Southwest">Southwest</option>
+            <option value="West">West</option>
+            <option value="Northwest">Northwest</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>How you found us</label>
+          <select id="q-channel">
+            <option value="Online">Online search</option>
+            <option value="Broker">Broker referral</option>
+            <option value="Direct">Direct mail</option>
+            <option value="Employer">Employer</option>
+            <option value="Referral">Friend / Family</option>
+          </select>
+        </div>
+      </div>
+      <div class="quiz-nav">
+        <span></span>
+        <button class="qbtn-next" onclick="qNext(0)">Continue &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="quiz-step" id="qs1">
+      <div class="quiz-header">
+        <div class="quiz-step-label">Step 2 of 4 &middot; Vehicles &amp; policy</div>
+        <h2>Your vehicles &amp; preferences</h2>
+        <p>What you're covering and how you'd like to pay shapes the bundle tier.</p>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Vehicles to insure</label>
+          <input type="number" id="q-vehicles" value="1" min="1" max="10">
+        </div>
+        <div class="form-field">
+          <label>Payment schedule</label>
+          <select id="q-payment">
+            <option value="Monthly">Monthly</option>
+            <option value="Quarterly">Quarterly</option>
+            <option value="Semi_Annual">Semi-annual</option>
+            <option value="Annual">Annual (discount)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field" style="margin-bottom:16px">
+        <label>Deductible preference</label>
+        <select id="q-deductible">
+          <option value="Tier_4_Zero_Ded">No deductible — highest premium</option>
+          <option value="Tier_3_Low_Ded">Low deductible — Tier 3</option>
+          <option value="Tier_2_Mid_Ded" selected>Mid deductible — Tier 2 (most popular)</option>
+          <option value="Tier_1_High_Ded">High deductible — lowest premium</option>
+        </select>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Custom riders requested</label>
+          <select id="q-riders">
+            <option value="0">None</option>
+            <option value="1">1 rider</option>
+            <option value="2">2 riders</option>
+            <option value="3">3+ riders</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Grace period extensions</label>
+          <select id="q-grace">
+            <option value="0">None</option>
+            <option value="1">1</option>
+            <option value="2">2+</option>
+          </select>
+        </div>
+      </div>
+      <div class="quiz-nav">
+        <button class="qbtn-back" onclick="qBack(1)">&larr; Back</button>
+        <button class="qbtn-next" onclick="qNext(1)">Continue &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="quiz-step" id="qs2">
+      <div class="quiz-header">
+        <div class="quiz-step-label">Step 3 of 4 &middot; Claims history</div>
+        <h2>Your driving &amp; claims record</h2>
+        <p>Honest answers unlock the most accurate recommendation. This is the model's strongest signal.</p>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Previous claims filed</label>
+          <input type="number" id="q-claims" value="0" min="0" max="20">
+        </div>
+        <div class="form-field">
+          <label>Consecutive years without a claim</label>
+          <input type="number" id="q-cleanyears" value="0" min="0" max="30">
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Previous policy duration (months)</label>
+          <input type="number" id="q-poldur" value="12" min="0" max="240">
+        </div>
+        <div class="form-field">
+          <label>Was a prior policy ever cancelled?</label>
+          <select id="q-cancelled">
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </div>
+      </div>
+      <div class="quiz-nav">
+        <button class="qbtn-back" onclick="qBack(2)">&larr; Back</button>
+        <button class="qbtn-next" onclick="qNext(2)">Continue &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="quiz-step" id="qs3">
+      <div class="quiz-header">
+        <div class="quiz-step-label">Step 4 of 4 &middot; Final details</div>
+        <h2>Almost done</h2>
+        <p>Two last things and your recommendation is ready.</p>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Broker / agency type</label>
+          <select id="q-brokertype">
+            <option value="National_Corporate">National / Corporate agency</option>
+            <option value="Independent">Independent broker</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Preferred policy start month</label>
+          <select id="q-month">
+            <option value="January">January</option>
+            <option value="February">February</option>
+            <option value="March">March</option>
+            <option value="April">April</option>
+            <option value="May" selected>May</option>
+            <option value="June">June</option>
+            <option value="July">July</option>
+            <option value="August">August</option>
+            <option value="September">September</option>
+            <option value="October">October</option>
+            <option value="November">November</option>
+            <option value="December">December</option>
+          </select>
+        </div>
+      </div>
+      <div class="quiz-nav">
+        <button class="qbtn-back" onclick="qBack(3)">&larr; Back</button>
+        <button class="qbtn-next" onclick="submitQuiz()" style="padding:0.85rem 2rem;font-size:1rem;">
+          Get my bundle &#9670;
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ======================== RESULTS PAGE ======================== -->
+<div id="page-results" class="page">
+  <div class="results-container">
+
+    <div class="loading-screen" id="loading-screen">
+      <div class="spinner-ring"></div>
+      <div class="loading-headline">Analyzing your profile&hellip;</div>
+      <div class="loading-sub">Running your data through the model</div>
+    </div>
+
+    <div id="results-content">
+      <div class="results-header">
+        <h1>Your bundle recommendations</h1>
+        <p id="results-subhead"></p>
+      </div>
+      <div class="profile-insight-box" id="insight-box"></div>
+      <div id="top-bundle-wrap"></div>
+      <div class="alts-label">Alternative options</div>
+      <div id="alt-bundles-wrap"></div>
+      <div class="restart-row">
+        <button class="restart-btn" onclick="showPage('home')">&larr; Back to home</button>
+        <button class="restart-btn" onclick="showPage('quiz')">&#8635; Retake assessment</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ======================== AUTH MODAL ======================== -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeAuth()">&times;</button>
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="tab-login" onclick="switchTab('login')">Sign in</button>
+      <button class="modal-tab" id="tab-register" onclick="switchTab('register')">Create account</button>
+    </div>
+
+    <!-- Login form -->
+    <div id="form-login">
+      <div class="auth-form">
+        <input class="auth-input" type="email" id="login-email" placeholder="Email address" autocomplete="email">
+        <input class="auth-input" type="password" id="login-password" placeholder="Password" autocomplete="current-password">
+        <div id="login-msg"></div>
+        <button class="auth-submit" onclick="doLogin()">Sign in</button>
+      </div>
+    </div>
+
+    <!-- Register form -->
+    <div id="form-register" style="display:none">
+      <div class="auth-form">
+        <input class="auth-input" type="text" id="reg-name" placeholder="Full name" autocomplete="name">
+        <input class="auth-input" type="email" id="reg-email" placeholder="Email address" autocomplete="email">
+        <input class="auth-input" type="password" id="reg-password" placeholder="Password (min 6 chars)" autocomplete="new-password">
+        <div id="reg-msg"></div>
+        <button class="auth-submit" onclick="doRegister()">Create account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+const API = 'http://localhost:5000/api';
+
+// ── AUTH STATE ──
+let currentUser = null;
+let authToken   = localStorage.getItem('ciq_token') || null;
+
+function authHeaders() {
+  return authToken ? { 'Authorization': 'Bearer ' + authToken, 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json' };
+}
+
+async function checkAuth() {
+  if (!authToken) { renderNav(); return; }
+  try {
+    const r = await fetch(API + '/auth/me', { headers: authHeaders() });
+    if (r.ok) {
+      const d = await r.json();
+      currentUser = d.user;
+    } else {
+      authToken = null;
+      localStorage.removeItem('ciq_token');
+    }
+  } catch (e) { /* backend offline */ }
+  renderNav();
+}
+
+function renderNav() {
+  const area = document.getElementById('nav-auth-area');
+  if (currentUser) {
+    const initials = currentUser.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    area.innerHTML = `
+      <button class="nav-user-btn" onclick="openUserMenu()">
+        <div class="nav-avatar">${initials}</div>
+        ${currentUser.name}
+      </button>`;
+  } else {
+    area.innerHTML = `<button class="nav-user-btn" onclick="openAuth()">Sign in</button>`;
+  }
+}
+
+// ── AUTH MODAL ──
+function openAuth() {
+  document.getElementById('auth-modal').classList.add('open');
+}
+function closeAuth() {
+  document.getElementById('auth-modal').classList.remove('open');
+  clearMsgs();
+}
+function clearMsgs() {
+  ['login-msg','reg-msg'].forEach(id => { document.getElementById(id).innerHTML = ''; });
+}
+
+function switchTab(tab) {
+  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+  document.getElementById('form-login').style.display    = tab === 'login'    ? '' : 'none';
+  document.getElementById('form-register').style.display = tab === 'register' ? '' : 'none';
+  clearMsgs();
+}
+
+function showMsg(id, msg, isError) {
+  document.getElementById(id).innerHTML =
+    `<div class="${isError ? 'auth-error' : 'auth-success'}">${msg}</div>`;
+}
+
+async function doLogin() {
+  const email    = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  if (!email || !password) { showMsg('login-msg', 'Please fill all fields.', true); return; }
+
+  try {
+    const r = await fetch(API + '/auth/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const d = await r.json();
+    if (!r.ok) { showMsg('login-msg', d.error || 'Login failed.', true); return; }
+    authToken   = d.token;
+    currentUser = d.user;
+    localStorage.setItem('ciq_token', authToken);
+    renderNav();
+    closeAuth();
+    if (currentUser.role === 'admin') {
+      showMsg('login-msg', '', false);
+      window.open('Adminhtml.html', '_blank');
+    }
+  } catch (e) {
+    showMsg('login-msg', 'Cannot reach server. Is the backend running?', true);
+  }
+}
+
+async function doRegister() {
+  const name     = document.getElementById('reg-name').value.trim();
+  const email    = document.getElementById('reg-email').value.trim();
+  const password = document.getElementById('reg-password').value;
+  if (!name || !email || !password) { showMsg('reg-msg', 'Please fill all fields.', true); return; }
+
+  try {
+    const r = await fetch(API + '/auth/register', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, password })
+    });
+    const d = await r.json();
+    if (!r.ok) { showMsg('reg-msg', d.error || 'Registration failed.', true); return; }
+    authToken   = d.token;
+    currentUser = d.user;
+    localStorage.setItem('ciq_token', authToken);
+    showMsg('reg-msg', 'Account created! Welcome, ' + currentUser.name + '.', false);
+    setTimeout(() => { renderNav(); closeAuth(); }, 1200);
+  } catch (e) {
+    showMsg('reg-msg', 'Cannot reach server. Is the backend running?', true);
+  }
+}
+
+async function doLogout() {
+  try { await fetch(API + '/auth/logout', { method: 'POST', headers: authHeaders() }); } catch(e) {}
+  authToken   = null;
+  currentUser = null;
+  localStorage.removeItem('ciq_token');
+  renderNav();
+}
+
+function openUserMenu() {
+  if (currentUser && currentUser.role === 'admin') {
+    if (confirm('Open admin dashboard?')) window.open('Adminhtml.html', '_blank');
+  } else {
+    if (confirm('Sign out of Vantira?')) doLogout();
+  }
+}
+
+// Close modal on overlay click
+document.getElementById('auth-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeAuth();
+});
+
+// ── PAGE ROUTING ──
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (name === 'quiz') qGoTo(0);
+}
+
+function scrollToFeatures() {
+  setTimeout(() => document.getElementById('features-section').scrollIntoView({ behavior: 'smooth' }), 100);
+}
+function scrollToBundles() {
+  setTimeout(() => document.getElementById('bundles-section').scrollIntoView({ behavior: 'smooth' }), 100);
+}
+
+// ── SCROLL FADE-IN ──
+const observer = new IntersectionObserver(
+  entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+  { threshold: 0.1 }
+);
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ── QUIZ LOGIC ──
+let currentQ = 0;
+function qGoTo(n) {
+  document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('qs' + n).classList.add('active');
+  currentQ = n;
+  for (let i = 0; i < 4; i++) {
+    const seg = document.getElementById('qps' + i);
+    if      (i < n)  seg.className = 'qp-seg done';
+    else if (i === n) seg.className = 'qp-seg active';
+    else              seg.className = 'qp-seg';
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function qNext(n) { qGoTo(n + 1); }
+function qBack(n) { qGoTo(n - 1); }
+
+// ── COLLECT DATA ──
+function collectData() {
+  return {
+    income:      parseInt(document.getElementById('q-income').value)     || 55000,
+    employment:  document.getElementById('q-employment').value           || 'Employed',
+    adult_dep:   parseInt(document.getElementById('q-adult').value)      || 0,
+    child_dep:   parseInt(document.getElementById('q-child').value)      || 0,
+    infant_dep:  parseInt(document.getElementById('q-infant').value)     || 0,
+    region:      document.getElementById('q-region').value               || 'Midwest',
+    channel:     document.getElementById('q-channel').value              || 'Online',
+    vehicles:    parseInt(document.getElementById('q-vehicles').value)   || 1,
+    payment:     document.getElementById('q-payment').value              || 'Monthly',
+    deductible:  document.getElementById('q-deductible').value           || 'Tier_2_Mid_Ded',
+    riders:      parseInt(document.getElementById('q-riders').value)     || 0,
+    grace:       parseInt(document.getElementById('q-grace').value)      || 0,
+    claims:      parseInt(document.getElementById('q-claims').value)     || 0,
+    clean_years: parseInt(document.getElementById('q-cleanyears').value) || 0,
+    pol_dur:     parseInt(document.getElementById('q-poldur').value)     || 12,
+    cancelled:   parseInt(document.getElementById('q-cancelled').value)  || 0,
+    broker_type: document.getElementById('q-brokertype').value,
+    month:       document.getElementById('q-month').value,
+  };
+}
+
+// ── SUBMIT ──
+async function submitQuiz() {
+  const d = collectData();
+  showPage('results');
+  document.getElementById('loading-screen').style.display = 'flex';
+  document.getElementById('results-content').style.display = 'none';
+
+  try {
+    const res = await fetch(API + '/predict', {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify(d)
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || 'Server error ' + res.status);
+    }
+
+    const result = await res.json();
+    renderResults(result, d);
+
+  } catch (err) {
+    document.getElementById('loading-screen').innerHTML = `
+      <p style="color:var(--muted);text-align:center;max-width:380px;line-height:1.7">
+        ${err.message.includes('fetch') || err.message.includes('Failed')
+          ? 'Could not reach the backend. Make sure <code style="color:var(--accent)">app.py</code> is running on port 5000.'
+          : err.message}
+        <br><br>
+        <button onclick="showPage('quiz')" style="color:var(--accent);background:none;border:none;cursor:pointer;font-size:0.95rem;text-decoration:underline">
+          &larr; Try again
+        </button>
+      </p>`;
+  }
+}
+
+// ── RENDER RESULTS ──
+const TIER_COLORS = ['#888','#5DCAA5','#c8f542','#f5a623','#e05f5f','#8b8bf5','#a8d8ea','#ffcb77','#ff6b6b','#00d2ff'];
+
+function renderResults(r, d) {
+  document.getElementById('loading-screen').style.display = 'none';
+  document.getElementById('results-content').style.display = 'block';
+  document.getElementById('results-subhead').textContent =
+    'Based on your profile, here are your bundle recommendations from the model.';
+  document.getElementById('insight-box').innerHTML =
+    `<strong>Profile insight:</strong> ${r.profile_insight}`;
+  document.getElementById('top-bundle-wrap').innerHTML   = makeBundleCard(r.top, true);
+  document.getElementById('alt-bundles-wrap').innerHTML  =
+    r.alternatives.map(a => makeBundleCard(a, false)).join('');
+
+  setTimeout(() => {
+    document.querySelectorAll('.rb-conf-fill').forEach(bar => {
+      bar.style.width = bar.getAttribute('data-w');
+    });
+  }, 100);
+}
+
+function makeBundleCard(b, isTop) {
+  const pct       = Math.round(b.confidence * 100);
+  const color     = TIER_COLORS[b.class] || '#c8f542';
+  const badgeText = isTop ? '&#9670; Top recommendation' : 'Alternative';
+  const cardClass = isTop ? 'rec-bundle top' : 'rec-bundle';
+  const barColor  = isTop ? '#c8f542' : '#5DCAA5';
+  const feats     = b.features.map(f => `<span class="rb-feat">${f}</span>`).join('');
+  return `
+    <div class="${cardClass}">
+      <div class="rb-header">
+        <div>
+          <div class="rb-title" style="color:${color}">Bundle ${b.class} &mdash; ${b.name}</div>
+          <div class="rb-class">Coverage Tier ${b.class}</div>
+        </div>
+        <span class="rb-badge ${isTop ? 'badge-top-pick' : 'badge-alt-pick'}">${badgeText}</span>
+      </div>
+      <p class="rb-desc">${b.description}</p>
+      <div class="rb-features">${feats}</div>
+      <div class="rb-conf">
+        <div class="rb-conf-label"><span>Model confidence</span><span>${pct}%</span></div>
+        <div class="rb-conf-track">
+          <div class="rb-conf-fill" data-w="${pct}%" style="width:0%;background:${barColor}"></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ── INIT ──
+checkAuth();
+</script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vantira — Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="visibility:hidden">
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="window.location='index.html'">Vantira <span style="font-size:0.75rem;color:var(--muted);font-weight:400;font-family:'DM Sans',sans-serif;margin-left:4px">Admin</span></div>
+  <div class="nav-links">
+    <a onclick="switchView('overview')">Overview</a>
+    <a onclick="switchView('users')">Users</a>
+    <a onclick="switchView('assessments')">Assessments</a>
+  </div>
+  <div class="nav-right">
+    <div id="admin-nav-user"></div>
+    <button class="nav-cta" onclick="window.open('Vantira.html','_blank')">View site &rarr;</button>
+  </div>
+</nav>
+
+<!-- LAYOUT -->
+<div class="admin-layout">
+
+  <!-- SIDEBAR -->
+  <div class="admin-sidebar">
+    <div class="sidebar-label">Dashboard</div>
+    <button class="sidebar-link active" id="sl-overview" onclick="switchView('overview')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Overview
+    </button>
+
+    <div class="sidebar-label">Data</div>
+    <button class="sidebar-link" id="sl-users" onclick="switchView('users')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Users
+    </button>
+    <button class="sidebar-link" id="sl-assessments" onclick="switchView('assessments')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Assessments
+    </button>
+
+    <div class="sidebar-label">Account</div>
+    <button class="sidebar-link" onclick="doLogout()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign out
+    </button>
+  </div>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+
+    <!-- ── OVERVIEW ── -->
+    <div class="admin-view active" id="view-overview">
+      <div class="admin-header">
+        <h1>Overview</h1>
+        <p>Platform statistics at a glance.</p>
+      </div>
+
+      <div class="stat-cards" id="stat-cards">
+        <div class="stat-card">
+          <div class="stat-card-label">Total users</div>
+          <div class="stat-card-value" id="sv-users">—</div>
+          <div class="stat-card-sub">Registered accounts</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Total assessments</div>
+          <div class="stat-card-value" id="sv-assessments">—</div>
+          <div class="stat-card-sub">All time</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Today</div>
+          <div class="stat-card-value" id="sv-today">—</div>
+          <div class="stat-card-sub">Assessments today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Avg confidence</div>
+          <div class="stat-card-value" id="sv-conf">—</div>
+          <div class="stat-card-sub">Model accuracy signal</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+
+        <!-- Bundle distribution -->
+        <div class="admin-panel">
+          <div class="admin-panel-title">Bundle distribution</div>
+          <div id="bundle-dist">
+            <div class="loading-placeholder">Loading&hellip;</div>
+          </div>
+        </div>
+
+        <!-- Recent assessments -->
+        <div class="admin-panel">
+          <div class="admin-panel-title">Recent assessments</div>
+          <div id="recent-list">
+            <div class="loading-placeholder">Loading&hellip;</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── USERS ── -->
+    <div class="admin-view" id="view-users">
+      <div class="admin-header">
+        <h1>Users</h1>
+        <p>All registered accounts and their activity.</p>
+      </div>
+      <div class="admin-panel">
+        <div class="admin-panel-title">
+          All users
+          <span id="user-count" style="font-size:0.78rem;color:var(--muted);font-weight:400"></span>
+        </div>
+        <div id="users-table-wrap">
+          <div class="loading-placeholder">Loading&hellip;</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ASSESSMENTS ── -->
+    <div class="admin-view" id="view-assessments">
+      <div class="admin-header">
+        <h1>Assessments</h1>
+        <p>Full log of model predictions, newest first.</p>
+      </div>
+      <div class="admin-panel">
+        <div class="admin-panel-title">
+          All assessments
+          <span id="ass-count" style="font-size:0.78rem;color:var(--muted);font-weight:400"></span>
+        </div>
+        <div id="assessments-table-wrap">
+          <div class="loading-placeholder">Loading&hellip;</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+const API = 'http://localhost:5000/api';
+let authToken   = localStorage.getItem('ciq_token') || null;
+let currentUser = null;
+
+function authHeaders() {
+  return { 'Authorization': 'Bearer ' + authToken, 'Content-Type': 'application/json' };
+}
+
+// ── AUTH CHECK ──
+async function init() {
+  if (!authToken) { redirectLogin(); return; }
+  try {
+    const r = await fetch(API + '/auth/me', { headers: authHeaders() });
+    if (!r.ok) { redirectLogin(); return; }
+    const d  = await r.json();
+    currentUser = d.user;
+    if (currentUser.role !== 'admin') {
+      alert('Admin access required.');
+      window.location = 'Vantira.html';
+      return;
+    }
+    renderAdminNav();
+    loadOverview();
+    document.body.style.visibility = 'visible';
+  } catch(e) {
+    document.body.style.visibility = 'visible';
+    document.getElementById('view-overview').innerHTML =
+      `<div class="error-msg">Cannot reach backend at <code>localhost:5000</code>. Make sure <code>app.py</code> is running.</div>`;
+  }
+}
+
+function redirectLogin() {
+  localStorage.removeItem('ciq_token');
+  window.location = 'Vantira.html';
+}
+
+function renderAdminNav() {
+  const initials = currentUser.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('admin-nav-user').innerHTML = `
+    <div class="nav-user-btn">
+      <div class="nav-avatar">${initials}</div>
+      ${currentUser.name}
+    </div>`;
+}
+
+async function doLogout() {
+  try { await fetch(API + '/auth/logout', { method: 'POST', headers: authHeaders() }); } catch(e) {}
+  localStorage.removeItem('ciq_token');
+  window.location = 'Vantira.html';
+}
+
+// ── VIEW SWITCHING ──
+const VIEWS = ['overview','users','assessments'];
+
+function switchView(name) {
+  VIEWS.forEach(v => {
+    document.getElementById('view-' + v).classList.toggle('active', v === name);
+    const sl = document.getElementById('sl-' + v);
+    if (sl) sl.classList.toggle('active', v === name);
+  });
+  if (name === 'users')       loadUsers();
+  if (name === 'assessments') loadAssessments();
+}
+
+// ── TIER COLORS ──
+const TIER_COLORS = ['#888','#5DCAA5','#c8f542','#f5a623','#e05f5f','#8b8bf5','#a8d8ea','#ffcb77','#ff6b6b','#00d2ff'];
+
+function bundlePill(cls) {
+  const c = TIER_COLORS[cls] || '#aaa';
+  return `<span class="bundle-pill" style="background:${c}18;color:${c};border:1px solid ${c}33">Bundle ${cls}</span>`;
+}
+
+function fmtDate(s) {
+  if (!s) return '—';
+  const d = new Date(s + 'Z');
+  return d.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' }) +
+         ' ' + d.toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit' });
+}
+
+// ── OVERVIEW ──
+async function loadOverview() {
+  try {
+    const r = await fetch(API + '/admin/stats', { headers: authHeaders() });
+    if (!r.ok) throw new Error('Failed');
+    const d = await r.json();
+
+    document.getElementById('sv-users').textContent       = d.total_users;
+    document.getElementById('sv-assessments').textContent = d.total_assessments;
+    document.getElementById('sv-today').textContent       = d.today_assessments;
+    document.getElementById('sv-conf').textContent        = Math.round(d.avg_confidence * 100) + '%';
+
+    // Bundle distribution bars
+    const maxCount = Math.max(...d.bundle_distribution.map(b => b.cnt), 1);
+    document.getElementById('bundle-dist').innerHTML = d.bundle_distribution.length
+      ? d.bundle_distribution.map(b => {
+          const pct   = Math.round((b.cnt / maxCount) * 100);
+          const color = TIER_COLORS[b.predicted_bundle] || '#aaa';
+          return `
+            <div class="dist-bar-row">
+              <div class="dist-bar-label">Bundle ${b.predicted_bundle}</div>
+              <div class="dist-bar-track">
+                <div class="dist-bar-fill" style="width:${pct}%;background:${color}"></div>
+              </div>
+              <div class="dist-bar-count">${b.cnt}</div>
+            </div>`;
+        }).join('')
+      : '<div class="loading-placeholder">No assessments yet.</div>';
+
+    // Recent assessments list
+    document.getElementById('recent-list').innerHTML = d.recent_assessments.length
+      ? `<table class="data-table">
+           <thead><tr><th>Bundle</th><th>Conf.</th><th>User</th><th>Date</th></tr></thead>
+           <tbody>
+             ${d.recent_assessments.map(a => `
+               <tr>
+                 <td>${bundlePill(a.predicted_bundle)}</td>
+                 <td style="color:var(--accent);font-weight:600">${Math.round((a.confidence||0)*100)}%</td>
+                 <td class="highlight">${a.user_name || '<span style="color:var(--muted)">Guest</span>'}</td>
+                 <td>${fmtDate(a.created_at)}</td>
+               </tr>`).join('')}
+           </tbody>
+         </table>`
+      : '<div class="loading-placeholder">No assessments yet.</div>';
+
+  } catch(e) {
+    document.getElementById('bundle-dist').innerHTML = `<div class="error-msg">Could not load stats.</div>`;
+  }
+}
+
+// ── USERS ──
+async function loadUsers() {
+  document.getElementById('users-table-wrap').innerHTML = '<div class="loading-placeholder">Loading&hellip;</div>';
+  try {
+    const r = await fetch(API + '/admin/users', { headers: authHeaders() });
+    if (!r.ok) throw new Error();
+    const users = await r.json();
+    document.getElementById('user-count').textContent = `(${users.length})`;
+
+    document.getElementById('users-table-wrap').innerHTML = `
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Assessments</th>
+            <th>Joined</th>
+            <th>Last login</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          ${users.map(u => `
+            <tr id="urow-${u.id}">
+              <td style="color:var(--muted);font-size:0.78rem">#${u.id}</td>
+              <td class="highlight">${u.name}</td>
+              <td>${u.email}</td>
+              <td><span class="${u.role==='admin' ? 'badge-role-admin' : 'badge-role-user'}">${u.role}</span></td>
+              <td style="text-align:center">${u.assessment_count}</td>
+              <td>${fmtDate(u.created_at)}</td>
+              <td>${u.last_login ? fmtDate(u.last_login) : '<span style="color:var(--muted)">Never</span>'}</td>
+              <td>${u.role !== 'admin' ? `<button class="delete-btn" onclick="deleteUser(${u.id})">Delete</button>` : ''}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>`;
+  } catch(e) {
+    document.getElementById('users-table-wrap').innerHTML = `<div class="error-msg">Could not load users.</div>`;
+  }
+}
+
+async function deleteUser(uid) {
+  if (!confirm('Delete this user and all their data?')) return;
+  try {
+    const r = await fetch(API + '/admin/users/' + uid, { method: 'DELETE', headers: authHeaders() });
+    if (!r.ok) { const d = await r.json(); alert(d.error); return; }
+    const row = document.getElementById('urow-' + uid);
+    if (row) row.remove();
+  } catch(e) { alert('Failed to delete user.'); }
+}
+
+// ── ASSESSMENTS ──
+async function loadAssessments() {
+  document.getElementById('assessments-table-wrap').innerHTML = '<div class="loading-placeholder">Loading&hellip;</div>';
+  try {
+    const r = await fetch(API + '/admin/assessments?page=1', { headers: authHeaders() });
+    if (!r.ok) throw new Error();
+    const { assessments, total } = await r.json();
+    document.getElementById('ass-count').textContent = `(${total} total)`;
+
+    document.getElementById('assessments-table-wrap').innerHTML = `
+      <div style="overflow-x:auto">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Bundle</th>
+            <th>Confidence</th>
+            <th>Income</th>
+            <th>Vehicles</th>
+            <th>Claims</th>
+            <th>Region</th>
+            <th>User</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${assessments.map(a => `
+            <tr>
+              <td style="color:var(--muted);font-size:0.78rem">#${a.id}</td>
+              <td>${bundlePill(a.predicted_bundle)}</td>
+              <td>
+                <div class="conf-bar-wrap">
+                  <div class="conf-bar-track">
+                    <div class="conf-bar-fill" style="width:${Math.round((a.confidence||0)*100)}%"></div>
+                  </div>
+                  <span style="color:var(--accent);font-size:0.78rem;font-weight:600">${Math.round((a.confidence||0)*100)}%</span>
+                </div>
+              </td>
+              <td>$${(a.income||0).toLocaleString()}</td>
+              <td style="text-align:center">${a.vehicles || '—'}</td>
+              <td style="text-align:center">${a.claims ?? '—'}</td>
+              <td>${a.region || '—'}</td>
+              <td>${a.user_name || '<span style="color:var(--muted)">Guest</span>'}</td>
+              <td style="font-size:0.78rem">${fmtDate(a.created_at)}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+      </div>`;
+  } catch(e) {
+    document.getElementById('assessments-table-wrap').innerHTML = `<div class="error-msg">Could not load assessments.</div>`;
+  }
+}
+
+// ── INIT ──
+init();
+</script>
+</body>
+</html>
